@@ -143,17 +143,21 @@ void main() {
       )));
 
       // Step 1: Create
-      for (var d in ['1', '2', '3', '4']) await tester.tap(find.text(d));
-      await tester.pump();
-      await tester.tap(find.text('Next'));
+      for (var d in ['1', '2', '3', '4']) {
+        await tester.tap(find.text(d));
+        await tester.pump();
+      }
+      await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
 
       expect(find.text('Confirm Your PIN'), findsOneWidget);
 
       // Step 2: Mismatch
-      for (var d in ['4', '3', '2', '1']) await tester.tap(find.text(d));
-      await tester.pump();
-      await tester.tap(find.text('Confirm'));
+      for (var d in ['4', '3', '2', '1']) {
+        await tester.tap(find.text(d));
+        await tester.pump();
+      }
+      await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
 
       expect(find.textContaining('do not match'), findsOneWidget);
@@ -170,7 +174,7 @@ void main() {
       // Test Success
       for (var d in ['1', '2', '3', '4']) await tester.tap(find.text(d));
       await tester.pump();
-      await tester.tap(find.text('Unlock'));
+      await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       expect(success, isTrue);
 
@@ -185,7 +189,7 @@ void main() {
       for (int i = 0; i < 3; i++) {
         for (var d in ['9', '9', '9', '9']) await tester.tap(find.text(d));
         await tester.pump();
-        await tester.tap(find.text('Unlock'));
+        await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
       }
 
